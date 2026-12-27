@@ -1,0 +1,411 @@
+:root {
+  --luvio-pink: #FF4D8D;
+  --luvio-pink-dark: #E03575;
+  --luvio-purple: #8057E5;
+  --luvio-purple-dark: #663FD0;
+  --luvio-bg: #FFF7FB;
+  --luvio-surface: #FFFFFF;
+  --luvio-surface-soft: #FCEEF5;
+  --luvio-text: #252033;
+  --luvio-text-muted: #6E6680;
+  --luvio-border: rgba(128, 87, 229, 0.14);
+  --luvio-gradient: linear-gradient(135deg, #FF4D8D 0%, #8057E5 100%);
+  --luvio-gradient-soft: linear-gradient(135deg, rgba(255, 77, 141, 0.1) 0%, rgba(128, 87, 229, 0.1) 100%);
+  --luvio-shadow-sm: 0 4px 16px rgba(37, 32, 51, 0.06);
+  --luvio-shadow-md: 0 12px 32px rgba(128, 87, 229, 0.12);
+  --luvio-shadow-lg: 0 22px 54px rgba(255, 77, 141, 0.18);
+  --luvio-radius-sm: 12px;
+  --luvio-radius-md: 18px;
+  --luvio-radius-lg: 26px;
+  --luvio-radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--luvio-bg);
+  color: var(--luvio-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: var(--luvio-text);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--luvio-purple);
+  text-decoration: none;
+}
+
+/* Gradients & Text Helpers */
+.text-gradient {
+  background: var(--luvio-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-luvio-gradient {
+  background: var(--luvio-gradient);
+}
+
+.bg-luvio-soft {
+  background: var(--luvio-gradient-soft);
+}
+
+/* Buttons */
+.btn-luvio {
+  background: var(--luvio-gradient);
+  color: #fff !important;
+  border: none;
+  border-radius: var(--luvio-radius-pill);
+  padding: 0.7rem 1.55rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 22px rgba(255, 77, 141, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-luvio:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(255, 77, 141, 0.36);
+}
+
+.btn-luvio:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-luvio:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-luvio-outline {
+  background: var(--luvio-surface);
+  color: var(--luvio-text);
+  border: 1.5px solid var(--luvio-border);
+  border-radius: var(--luvio-radius-pill);
+  padding: 0.66rem 1.45rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-luvio-outline:hover:not(:disabled) {
+  border-color: var(--luvio-pink);
+  color: var(--luvio-pink);
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-icon-circle:hover {
+  transform: scale(1.08);
+}
+
+/* Cards */
+.luvio-card {
+  background: var(--luvio-surface);
+  border: 1px solid var(--luvio-border);
+  border-radius: var(--luvio-radius-md);
+  box-shadow: var(--luvio-shadow-sm);
+}
+
+.luvio-card-elevated {
+  background: var(--luvio-surface);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--luvio-radius-lg);
+  box-shadow: var(--luvio-shadow-md);
+}
+
+.glass-nav {
+  background: rgba(255, 247, 251, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--luvio-border);
+}
+
+/* Forms */
+.luvio-input,
+.form-control.luvio-input,
+.form-select.luvio-input {
+  border-radius: var(--luvio-radius-sm);
+  border: 1.5px solid rgba(128, 87, 229, 0.18);
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  background-color: #fff;
+  color: var(--luvio-text);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.luvio-input:focus {
+  border-color: var(--luvio-purple);
+  box-shadow: 0 0 0 4px rgba(128, 87, 229, 0.12);
+  outline: none;
+}
+
+.luvio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--luvio-radius-pill);
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--luvio-surface-soft);
+  color: var(--luvio-text);
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+
+.luvio-chip-selectable {
+  cursor: pointer;
+  background: #fff;
+  border: 1.5px solid var(--luvio-border);
+}
+
+.luvio-chip-selectable:hover {
+  border-color: var(--luvio-pink);
+}
+
+.luvio-chip-selectable.active {
+  background: var(--luvio-gradient);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(255, 77, 141, 0.25);
+}
+
+.badge-verified {
+  color: #4f7cff;
+  font-size: 1rem;
+}
+
+.online-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #fff;
+  display: inline-block;
+}
+
+/* Loading Skeletons */
+.skeleton {
+  background: linear-gradient(90deg, #f3e8f0 25%, #fcf4f9 50%, #f3e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--luvio-radius-sm);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.35s ease forwards;
+}
+
+/* Authenticated App Shell */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar {
+  width: 248px;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: #fff;
+  border-right: 1px solid var(--luvio-border);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 14px;
+  color: var(--luvio-text-muted);
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: all 0.16s ease;
+  margin-bottom: 0.25rem;
+  position: relative;
+}
+
+.app-nav-link:hover {
+  background: var(--luvio-surface-soft);
+  color: var(--luvio-text);
+}
+
+.app-nav-link.active,
+.app-nav-link.router-link-active {
+  background: var(--luvio-gradient-soft);
+  color: var(--luvio-pink-dark);
+  font-weight: 600;
+}
+
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1020;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--luvio-border);
+  display: flex;
+  justify-content: space-around;
+  padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--luvio-text-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.25rem 0.6rem;
+  position: relative;
+}
+
+.mobile-nav-item.router-link-active {
+  color: var(--luvio-pink);
+  font-weight: 600;
+}
+
+.mobile-nav-item i {
+  font-size: 1.25rem;
+}
+
+.unread-pill {
+  background: var(--luvio-pink);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.12rem 0.45rem;
+  min-width: 19px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Discover Card */
+.discover-hero-photo {
+  position: relative;
+  height: 430px;
+  border-radius: var(--luvio-radius-lg);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+@media (max-width: 576px) {
+  .discover-hero-photo {
+    height: 360px;
+  }
+}
+
+.discover-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(37, 32, 51, 0.05) 35%, rgba(37, 32, 51, 0.88) 100%);
+}
+
+/* Chat Bubbles */
+.chat-bubble {
+  max-width: 76%;
+  padding: 0.65rem 0.95rem;
+  border-radius: 18px;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+.chat-bubble-mine {
+  background: var(--luvio-gradient);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+.chat-bubble-theirs {
+  background: #f5eff8;
+  color: var(--luvio-text);
+  border-bottom-left-radius: 6px;
+}
+
+/* Avatar fallback */
+.avatar-circle {
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  flex-shrink: 0;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 87, 229, 0.25);
+  border-radius: 999px;
+}
